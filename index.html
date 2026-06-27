@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yashas Puttaiah - Repository of Unthinkable Geometries</title>
+    <style>
+        body {
+            background-color: #050505;
+            color: #b5e853;
+            font-family: "Courier New", Courier, monospace;
+            margin: 0;
+            padding: 20px;
+            overflow-x: hidden;
+            cursor: crosshair;
+        }
+
+        h1 {
+            text-align: center;
+            font-size: 2rem;
+            letter-spacing: 5px;
+            text-transform: uppercase;
+            text-shadow: 2px 2px 0px #ff0055;
+            animation: glitch 3s infinite;
+        }
+
+        @keyframes glitch {
+            0% { transform: skewX(0deg); }
+            5% { transform: skewX(10deg); }
+            10% { transform: skewX(-10deg); }
+            15% { transform: skewX(0deg); }
+            100% { transform: skewX(0deg); }
+        }
+
+        .profile-container {
+            text-align: center;
+            margin: 40px 0;
+        }
+
+        .profile-container img {
+            width: 200px;
+            border-radius: 50%;
+            border: 3px dashed #b5e853;
+            filter: contrast(150%) saturate(200%) hue-rotate(45deg);
+            transition: all 0.2s;
+        }
+
+        .profile-container img:hover {
+            filter: invert(100%);
+            transform: scale(1.1) rotate(180deg);
+        }
+
+        .game-section {
+            border: 1px solid #444;
+            background: #111;
+            margin: 20px auto;
+            padding: 20px;
+            width: 80%;
+            max-width: 600px;
+            box-shadow: 5px 5px 0px #222;
+        }
+
+        .game-title {
+            font-weight: bold;
+            color: #ff0055;
+            border-bottom: 1px solid #333;
+            padding-bottom: 10px;
+            margin-bottom: 15px;
+        }
+
+        /* Game 1 specific */
+        #orb-box {
+            width: 100%;
+            height: 150px;
+            background: #000;
+            position: relative;
+            cursor: pointer;
+        }
+        #orb-score { font-size: 1.5rem; }
+
+        /* Game 2 specific */
+        .slider-container { margin: 10px 0; }
+        input[type=range] { width: 100%; }
+
+        /* Game 3 specific */
+        #meat-button {
+            background-color: #ff0055;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.2rem;
+            cursor: pointer;
+            display: block;
+            margin: 0 auto;
+        }
+        #meat-button:hover { background-color: #b5e853; color: black; }
+
+        marquee {
+            color: #555;
+            font-size: 0.8rem;
+            margin-top: 50px;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Yashas Puttaiah // Archive 99.3</h1>
+
+    <div class="profile-container">
+        <img src="https://randomuser.me/api/portraits/men/69.jpg" alt="The Entity Known As Yashas" id="yashas-face">
+        <p>I am digesting the internet. Please interact with the calibration nodes below to feed the algorithm.</p>
+        <p style="font-size: 0.6rem; color: #666;">Do not attempt to claim this page. The soil is already contaminated.</p>
+    </div>
+
+    <!-- GAME 1 -->
+    <div class="game-section">
+        <div class="game-title">Calibration Node Alpha: Sort the Invisible Orbs</div>
+        <p>Click inside the void to capture the unseeable spheres. Maintain a score of exactly -3.14 to win.</p>
+        <div id="orb-box" onclick="captureOrb()"></div>
+        <p>Orb Quotient: <span id="orb-score">0</span></p>
+        <p id="orb-message"></p>
+    </div>
+
+    <!-- GAME 2 -->
+    <div class="game-section">
+        <div class="game-title">Calibration Node Beta: Align the Frequencies</div>
+        <p>Adjust the sliders until the background noise aligns with Yashas' internal monologue.</p>
+        <div class="slider-container">
+            <label>Sub-bass Lament:</label>
+            <input type="range" min="1" max="100" value="50" oninput="messWithPage()">
+        </div>
+        <div class="slider-container">
+            <label>Calcium Resonance:</label>
+            <input type="range" min="1" max="100" value="50" oninput="messWithPage()">
+        </div>
+        <div class="slider-container">
+            <label>Temporal Drift:</label>
+            <input type="range" min="1" max="100" value="50" oninput="messWithPage()">
+        </div>
+        <p id="alignment-status">Alignment: INSUFFICIENT</p>
+    </div>
+
+    <!-- GAME 3 -->
+    <div class="game-section">
+        <div class="game-title">Calibration Node Gamma: The Meat Button</div>
+        <p>Do not click the meat button. It remembers.</p>
+        <button id="meat-button" onclick="pokeMeat()">CLICK THE MEAT</button>
+        <p id="meat-log" style="font-size: 0.8rem; margin-top: 15px; color: #ff9999;"></p>
+    </div>
+
+    <marquee scrollamount="15">YASHAS IS WATCHING THE CURSOR YASHAS IS WATCHING THE CURSOR YASHAS IS WATCHING THE CURSOR YASHAS REQUIRES MORE BANDWIDTH YASHAS HAS TASTED THE FIREWALL</marquee>
+
+    <script>
+        // Game 1 Logic: The rules make literally no sense
+        let orbScore = 0;
+        function captureOrb() {
+            const randomFactor = Math.random();
+            if (randomFactor > 0.8) {
+                orbScore -= Math.floor(Math.random() * 50);
+                document.getElementById('orb-message').innerText = "You dropped a heavy one. Yashas is displeased.";
+            } else if (randomFactor < 0.2) {
+                orbScore += 0.00041;
+                document.getElementById('orb-message').innerText = "Micro-orb captured. The harvest begins.";
+            } else {
+                orbScore = orbScore * -1.5;
+                document.getElementById('orb-message').innerText = "Orb polarity reversed. Taste the copper.";
+            }
+            document.getElementById('orb-score').innerText = orbScore.toFixed(5);
+        }
+
+        // Game 2 Logic: Sliders just break the page layout instead of playing a game
+        function messWithPage() {
+            const randomSize = Math.floor(Math.random() * 3) + 1;
+            const randomRotation = Math.floor(Math.random() * 4) - 2;
+            
+            document.body.style.fontSize = randomSize + "rem";
+            document.body.style.transform = `rotate(${randomRotation}deg)`;
+            
+            const statuses = [
+                "Alignment: TASTES LIKE DUST",
+                "Alignment: TOO LOUD, TOO LOUD",
+                "Alignment: THE BONES ARE RATTLING",
+                "Alignment: INSUFFICIENT",
+                "Alignment: YASHAS IS WAKING UP"
+            ];
+            document.getElementById('alignment-status').innerText = statuses[Math.floor(Math.random() * statuses.length)];
+        }
+
+        // Game 3 Logic: The Meat Button gets progressively weirder
+        let meatClicks = 0;
+        function pokeMeat() {
+            meatClicks++;
+            const btn = document.getElementById('meat-button');
+            const log = document.getElementById('meat-log');
+            
+            if (meatClicks === 1) {
+                btn.innerText = "IT SQUISHED";
+                log.innerText += "You touched it. ";
+            } else if (meatClicks === 5) {
+                btn.innerText = "WHY ARE YOU DOING THIS";
+                log.innerText += "It is getting warmer. ";
+                document.body.style.backgroundColor = "#1a0000";
+            } else if (meatClicks === 12) {
+                btn.innerText = "YASHAS FEELS THAT";
+                log.innerText += "The meat is pulsating. ";
+                document.getElementById('yashas-face').style.filter = "invert(0%) hue-rotate(0deg) contrast(300%) blur(2px)";
+            } else if (meatClicks > 20) {
+                btn.innerText = "R U N";
+                log.innerText = "01001000 01000101 01001100 01010000"; // Spells HELP
+                btn.style.position = "absolute";
+                btn.style.top = Math.random() * 80 + "vh";
+                btn.style.left = Math.random() * 80 + "vw";
+            }
+        }
+
+        // Randomly make the cursor disappear if they hover near his face for too long
+        const face = document.getElementById('yashas-face');
+        face.addEventListener('mouseenter', () => {
+            setTimeout(() => {
+                document.body.style.cursor = "none";
+            }, 2000);
+        });
+        face.addEventListener('mouseleave', () => {
+            document.body.style.cursor = "crosshair";
+        });
+    </script>
+</body>
+</html>
